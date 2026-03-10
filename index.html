@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Esthé’Line – Institut de beauté à Honfleur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f1ea;
+    --paper: #fbf7f2;
+    --text: #5d4a3f;
+    --muted: #8f7b6e;
+    --line: #ddcfc2;
+    --sage: #8ea08a;
+    --brown: #8c715d;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(93,74,63,.10);
+    --radius: 24px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #faf6f0 0%, #f5eee6 100%);
+  }
+  h1, h2, h3, .serif {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    letter-spacing: .01em;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(12px);
+    background: rgba(251,247,242,.82);
+    border-bottom: 1px solid rgba(221,207,194,.85);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img {
+    width: 90px; height: 90px; object-fit: cover; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .brand-copy small {
+    display: block; color: var(--muted); font-size: 13px; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .brand-copy strong {
+    display: block; font-size: 48px; line-height: .88; font-weight: 500;
+  }
+  .brand-copy span { display: block; color: var(--muted); font-size: 18px; margin-top: 4px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    border: 1px solid var(--line); background: rgba(255,255,255,.75);
+    padding: 10px 14px; border-radius: 999px; font-size: 14px;
+  }
+  .hero { padding: 44px 0 30px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.02fr .98fr; gap: 28px; align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex; padding: 8px 12px; border-radius: 999px; background: rgba(142,160,138,.12);
+    color: #61715d; border: 1px solid rgba(142,160,138,.25); font-size: 13px;
+  }
+  h1 { margin: 18px 0 14px; font-size: clamp(52px, 6vw, 84px); line-height: .92; font-weight: 500; }
+  .lead { font-size: 18px; line-height: 1.75; color: #6e5a4d; max-width: 720px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    border-radius: 999px; padding: 14px 20px; font-weight: 600; transition: .2s ease; border: 1px solid transparent;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(180deg, #927960, #7f6651); color: var(--white); box-shadow: var(--shadow); }
+  .btn-secondary { background: rgba(255,255,255,.78); border-color: var(--line); }
+  .hero-card {
+    min-height: 620px; border-radius: 34px; overflow: hidden; position: relative;
+    border: 1px solid rgba(221,207,194,.85); box-shadow: var(--shadow); background: #efe4d8;
+  }
+  .hero-card img.main { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-badge {
+    position: absolute; left: 20px; right: 20px; bottom: 20px; background: rgba(251,247,242,.90);
+    border: 1px solid rgba(221,207,194,.8); border-radius: 22px; padding: 18px; backdrop-filter: blur(8px);
+  }
+  .hero-badge strong { display:block; font-size: 18px; margin-bottom: 6px; }
+  .hero-badge p { margin:0; color: var(--muted); line-height:1.6; }
+  section { padding: 34px 0; }
+  .section-head {
+    display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:22px;
+  }
+  .section-head h2 { font-size: clamp(34px, 4vw, 52px); font-weight:500; margin:0; }
+  .section-head p { margin:0; color:var(--muted); max-width:640px; line-height:1.7; }
+  .card {
+    background: rgba(251,247,242,.86); border:1px solid rgba(221,207,194,.85);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .about { display:grid; grid-template-columns:.9fr 1.1fr; gap:24px; }
+  .about .photo { overflow:hidden; min-height:520px; }
+  .about .photo img { width:100%; height:100%; object-fit:contain; display:block; }
+  .about .copy { padding:30px; }
+  .about .copy p { color:#6f5d50; line-height:1.8; font-size:17px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px; }
+  .stat { background:rgba(255,255,255,.64); padding:18px; border-radius:20px; border:1px solid var(--line); }
+  .stat strong { display:block; font-size:26px; }
+  .stat span { color:var(--muted); font-size:14px; }
+  .services { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .service { padding:24px; }
+  .service h3 { margin:0 0 8px; font-size:32px; font-weight:500; }
+  .service p { margin:0 0 14px; color:var(--muted); line-height:1.75; }
+  .tags { display:flex; flex-wrap:wrap; gap:10px; }
+  .tag { font-size:13px; border-radius:999px; padding:8px 12px; border:1px solid var(--line); background:rgba(255,255,255,.75); }
+  .slogan-only { padding: 0; overflow: hidden; }
+  .slogan-only img { width:100%; display:block; object-fit:contain; }
+  .gallery { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; align-items:start; }
+  .gallery { align-items:start; }
+  .gallery .item, .gallery .stack .item { overflow:hidden; border-radius:24px; height:320px; background:transparent; }  .gallery img { width:100%; height:100%; object-fit:cover; display:block; }
+  .gallery .stack { display:grid; gap:16px; }
+  .trust { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .trust .box { padding:24px; }
+  .trust h3 { margin:0 0 10px; font-size:28px; font-weight:500; }
+  .trust p { margin:0; line-height:1.75; color:var(--muted); }
+  .map-grid { display:grid; grid-template-columns:.86fr 1.14fr; gap:22px; }
+  .map-grid { align-items:start; }
+  .contact-card, .map-card { padding:24px; }
+  .contact-card ul { list-style:none; padding:0; margin:18px 0 0; display:grid; gap:12px; }
+  .contact-card li { padding:14px 16px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.66); }
+  .contact-card li span { display:block; color:var(--muted); font-size:13px; margin-bottom:4px; }
+  .hours { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+  .hours div { padding:12px 14px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.66); font-size:14px; }
+  .hours strong { display:block; margin-bottom:4px; }
+  .map-frame { overflow:hidden; border-radius:20px; border:1px solid var(--line); height:380px; background:#f0e7de; }
+  .map-frame iframe { width:100%; height:100%; border:0; }
+  .footer { padding:36px 0 52px; color:var(--muted); font-size:14px; }
+  @media (max-width: 980px) {
+    .hero-grid, .about, .map-grid { grid-template-columns:1fr; }
+    .services, .trust, .stats, .gallery { grid-template-columns:1fr; }
+    .gallery .stack { grid-template-columns:1fr 1fr; }
+    .hero-card { min-height:420px; }
+    .about .photo { min-height:380px; }
+    .nav { align-items:flex-start; flex-direction:column; }
+    .brand img { width:76px; height:76px; }
+    .brand-copy strong { font-size:40px; }
+  }
+  @media (max-width: 640px) {
+    h1 { font-size:48px; }
+    .gallery .stack, .hours { grid-template-columns:1fr; }
+    .brand-copy strong { font-size:32px; }
+    .brand-copy span { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="logo.jpg" alt="Logo Esthé’Line">
+        <div class="brand-copy serif">
+          <small>Institut de beauté</small>
+          <strong>Esthé’Line</strong>
+          <span>Honfleur</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a class="chip" href="#prestations">Prestations</a>
+        <a class="chip" href="#institut">L’institut</a>
+        <a class="chip" href="#avis">Avis</a>
+        <a class="chip" href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Institut de beauté à Honfleur</div>
+        <h1 class="serif">Un lieu doux et chaleureux pour prendre soin de vous.</h1>
+        <p class="lead">
+          Esthé’Line accueille les femmes en quête d’un moment de beauté, de bien-être et de confiance.
+          Soins du visage, épilations, beauté du regard, massages, beauté des ongles et prestations esthétiques :
+          chaque rendez-vous est pensé avec attention, douceur et professionnalisme.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="tel:+33231893005">Appeler l’institut</a>
+          <a class="btn btn-secondary" href="https://www.instagram.com/esthe.line_honfleur/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn-secondary" href="https://www.planity.com/estheline-14600-honfleur" target="_blank" rel="noopener">Planity</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img class="main" src="facade.jpg" alt="Façade Esthé’Line à Honfleur">
+        <div class="hero-badge">
+          <strong>Esthé’Line</strong>
+          <p>Institut de beauté à Honfleur — un univers féminin, naturel et apaisant, pensé pour vous offrir une parenthèse de bien-être.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="institut">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="serif">L’esprit Esthé’Line</h2>
+        <p>Un institut où l’on vient autant pour se sentir belle que pour s’accorder une vraie pause, dans une ambiance douce, soignée et rassurante.</p>
+      </div>
+      <div class="about">
+        <div class="card photo">
+          <img src="owner.jpg" alt="L’institut Esthé’Line à Honfleur">
+        </div>
+        <div class="card copy">
+          <h3 class="serif" style="font-size:40px;font-weight:500;margin:0 0 10px;">Institut de beauté à Honfleur</h3>
+          <p>
+            Situé au cœur de Honfleur, Esthé’Line propose un accompagnement attentionné dans un cadre chaleureux et élégant.
+            L’institut met en valeur la beauté avec simplicité, délicatesse et sens du détail, pour que chaque cliente se sente accueillie, écoutée et mise en confiance.
+          </p>
+          <p>
+            L’univers de l’institut s’articule autour de prestations esthétiques essentielles et appréciées :
+            soins du visage, épilations, beauté du regard, moments de détente, beauté des ongles et autres services pensés pour prendre soin de soi tout en douceur.
+          </p>
+          <div class="stats">
+            <div class="stat"><strong>170+</strong><span>avis 5 étoiles</span></div>
+            <div class="stat"><strong>8 Rue de la Chaussée</strong><span>14600 Honfleur</span></div>
+            <div class="stat"><strong>Planity</strong><span>prise de rendez-vous en ligne</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prestations">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="serif">Prestations</h2>
+        <p>Une sélection de prestations beauté et bien-être pour prendre soin de vous et révéler votre éclat au quotidien.</p>
+      </div>
+      <div class="services">
+        <div class="card service">
+          <h3 class="serif">Soins & bien-être</h3>
+          <p>Des soins pensés pour offrir à la peau confort, éclat et douceur, tout en vous accordant un véritable moment de détente.</p>
+          <div class="tags">
+            <span class="tag">Soins du visage</span>
+            <span class="tag">Massages bien-être</span>
+            <span class="tag">Moments cocooning</span>
+          </div>
+        </div>
+        <div class="card service">
+          <h3 class="serif">Beauté du regard</h3>
+          <p>Des prestations pour sublimer le regard avec finesse et naturel, et mettre en valeur l’expression du visage.</p>
+          <div class="tags">
+            <span class="tag">Sourcils</span>
+            <span class="tag">Cils</span>
+            <span class="tag">Mise en beauté</span>
+          </div>
+        </div>
+        <div class="card service">
+          <h3 class="serif">Épilation & esthétique</h3>
+          <p>Des prestations réalisées avec attention dans un cadre rassurant, pour vous offrir confort, soin et résultat soigné.</p>
+          <div class="tags">
+            <span class="tag">Épilations</span>
+            <span class="tag">Lumière pulsée</span>
+            <span class="tag">Spray tan</span>
+            <span class="tag">Strass dentaire</span>
+          </div>
+        </div>
+        <div class="card service">
+          <h3 class="serif">Beauté des ongles</h3>
+          <p>Une touche de féminité supplémentaire pour compléter votre mise en beauté, avec une approche propre, élégante et harmonieuse.</p>
+          <div class="tags">
+            <span class="tag">Beauté des ongles</span>
+            <span class="tag">Finition soignée</span>
+            <span class="tag">Style féminin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="serif">L’univers de l’institut</h2>
+        <p>Une ambiance chaleureuse, naturelle et féminine, pensée pour accueillir chaque cliente dans un cadre soigné et apaisant.</p>
+      </div>
+      <div class="gallery">
+        <div class="card item"><img src="interior-front.jpg" alt="Intérieur de l’institut"></div>
+        <div class="stack">
+          <div class="card item"><img src="product.jpg" alt="Produit de soin"></div>
+        </div>
+        <div class="card item"><img src="interior-hall.jpg" alt="Façade de l’institut"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avis">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="serif">Pourquoi choisir Esthé’Line</h2>
+        <p>Un institut de proximité apprécié pour son accueil, sa douceur et la qualité de l’expérience proposée à chaque rendez-vous.</p>
+      </div>
+      <div class="trust">
+        <div class="card box">
+          <h3 class="serif">Plus de 170 avis 5 étoiles</h3>
+          <p>Une preuve de confiance forte et régulière, qui reflète la satisfaction des clientes et la qualité de l’accueil au quotidien.</p>
+        </div>
+        <div class="card box">
+          <h3 class="serif">Un cadre doux et rassurant</h3>
+          <p>Des tonalités naturelles, une atmosphère apaisante et un lieu pensé pour se sentir bien dès les premiers instants.</p>
+        </div>
+        <div class="card box">
+          <h3 class="serif">Un accompagnement attentionné</h3>
+          <p>Chaque prestation est réalisée avec écoute, délicatesse et professionnalisme, dans le respect du rythme et des besoins de chacune.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="serif">Contact & accès</h2>
+        <p>Retrouvez l’institut à Honfleur et prenez facilement rendez-vous par téléphone, Instagram ou via Planity.</p>
+      </div>
+      <div class="map-grid">
+        <div class="card contact-card">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:6px;">
+            <img src="лого.jpg" alt="Logo Esthé’Line" style="width:86px;height:86px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);">
+            <div>
+              <div class="serif" style="font-size:40px;line-height:.95;">Esthé’Line</div>
+              <div style="color:var(--muted);">Institut de beauté à Honfleur</div>
+            </div>
+          </div>
+          <ul>
+            <li><span>Adresse</span>8 Rue de la Chaussée, 14600 Honfleur</li>
+            <li><span>Téléphone</span><a href="tel:+33231893005">02 31 89 30 05</a></li>
+            <li><span>Instagram</span><a target="_blank" rel="noopener" href="https://www.instagram.com/esthe.line_honfleur/">@esthe.line_honfleur</a></li>
+            <li><span>Réservation</span><a target="_blank" rel="noopener" href="https://www.planity.com/estheline-14600-honfleur">Prendre rendez-vous sur Planity</a></li>
+          </ul>
+          <div class="hours">
+            <div><strong>Lundi</strong>12:00–18:00</div>
+            <div><strong>Mardi</strong>09:30–19:00</div>
+            <div><strong>Mercredi</strong>09:30–19:00</div>
+            <div><strong>Jeudi</strong>09:30–19:00</div>
+            <div><strong>Vendredi</strong>09:30–19:00</div>
+            <div><strong>Samedi</strong>09:30–17:00</div>
+            <div><strong>Dimanche</strong>Fermé</div>
+          </div>
+          <div class="hero-cta" style="margin-top:20px;">
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://maps.app.goo.gl/pCgMV9QJMaRvvsxG8">Itinéraire</a>
+            <a class="btn btn-secondary" href="tel:+33231893005">Appeler</a>
+          </div>
+        </div>
+        <div class="card map-card">
+  <div class="map-frame">
+    <iframe src="https://www.google.com/maps?q=8%20Rue%20de%20la%20Chauss%C3%A9e%2C%2014600%20Honfleur&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte Esthé’Line"></iframe>
+  </div>
+  <div style="margin-top:10px; padding:1px; border-radius:20px; overflow:hidden; border:1px solid var(--line); height:414px; background:#f6efe7;">
+  <img src="slogan.jpg" alt="S’accorder du temps, c’est s’accorder de l’importance." style="width:100%; height:100%; object-fit:cover; object-position:center 45%; display:block;">
+</div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">Esthé’Line — Institut de beauté à Honfleur · Téléphone : 02 31 89 30 05 · Instagram : @esthe.line_honfleur</div>
+  </footer>
+</body>
+</html>
